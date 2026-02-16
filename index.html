@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كود نيمز ثلاثي - REDSWORD | المضيف</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f1419;
+            color: #f0f0f0;
+            line-height: 1.6;
+            padding: 10px;
+            min-height: 100vh;
+            background-image: linear-gradient(to bottom, #0f1419, #1a1f2e);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* رأس الموقع */
+        header {
+            text-align: center;
+            padding: 15px 0;
+            border-bottom: 2px solid #2a3b5c;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .logo-icon {
+            color: #ff4757;
+            font-size: 1.8rem;
+        }
+        
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #ff4757, #2ed573);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            margin-top: 3px;
+        }
+        
+        /* قسم التحكم */
+        .control-panel {
+            background-color: #1e293b;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid #2d3748;
+        }
+        
+        .control-title {
+            color: #2ed573;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .control-title i {
+            font-size: 1rem;
+        }
+        
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .btn-primary {
+            background-color: #ff4757;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ff3742;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(255, 71, 87, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #2d3748;
+            color: #f0f0f0;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #4a5568;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: #2ed573;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #26c464;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(46, 213, 115, 0.3);
+        }
+        
+        .team-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .selector-title {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background-color: #2d3748;
+            transition: all 0.2s ease;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .radio-option:hover {
+            background-color: #4a5568;
+        }
+        
+        .radio-option.selected {
+            background-color: #3b4a63;
+            border: 1px solid #ff4757;
+        }
+        
+        .radio-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid #a0aec0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .radio-option.selected .radio-dot {
+            border-color: #ff4757;
+        }
+        
+        .radio-option.selected .radio-dot::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #ff4757;
+        }
+        
+        .team-red .radio-label {
+            color: #ff6b6b;
+        }
+        
+        .team-blue .radio-label {
+            color: #4dabf7;
+        }
+        
+        .team-green .radio-label {
+            color: #2ed573;
+        }
+        
+        /* لوحة الكلمات - مصغرة */
+        .words-board {
+            background-color: #1e293b;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid #2d3748;
+        }
+        
+        .board-title {
+            color: #2ed573;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+        }
+        
+        @media (max-width: 768px) {
+            .board-grid {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .board-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .board-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .word-card {
+            background-color: #2d3748;
+            border-radius: 5px;
+            padding: 5px 3px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid transparent;
+            word-break: break-word;
+            line-height: 1.1;
+            flex-wrap: wrap;
+            overflow: hidden;
+            font-size: 0.85rem;
+        }
+        
+        .word-card.long-word {
+            font-size: 0.75rem;
+        }
+        
+        .word-card.very-long-word {
+            font-size: 0.65rem;
+        }
+        
+        .word-card.multi-word {
+            flex-direction: column;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+        
+        .word-card.multi-word span {
+            display: block;
+            line-height: 1;
+        }
+        
+        .word-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .word-card.selected {
+            border-color: #f0f0f0;
+        }
+        
+        .word-card.red {
+            background-color: #c53030;
+            color: white;
+        }
+        
+        .word-card.blue {
+            background-color: #2b6cb0;
+            color: white;
+        }
+        
+        .word-card.green {
+            background-color: #38a169;
+            color: white;
+        }
+        
+        .word-card.yellow {
+            background-color: #d69e2e;
+            color: white;
+        }
+        
+        .word-card.black {
+            background-color: #2d3748;
+            color: white;
+        }
+        
+        .word-card.revealed.red {
+            background-color: #fed7d7;
+            color: #c53030;
+        }
+        
+        .word-card.revealed.blue {
+            background-color: #bee3f8;
+            color: #2b6cb0;
+        }
+        
+        .word-card.revealed.green {
+            background-color: #c6f6d5;
+            color: #38a169;
+        }
+        
+        .word-card.revealed.yellow {
+            background-color: #feebc8;
+            color: #d69e2e;
+        }
+        
+        .word-card.revealed.black {
+            background-color: #2d3748;
+            color: #a0aec0;
+        }
+        
+        .word-card.revealed::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .word-card.revealed.red::after {
+            content: "🔴";
+        }
+        
+        .word-card.revealed.blue::after {
+            content: "🔵";
+        }
+        
+        .word-card.revealed.green::after {
+            content: "🟢";
+        }
+        
+        .word-card.revealed.yellow::after {
+            content: "🟡";
+        }
+        
+        .word-card.revealed.black::after {
+            content: "⚫";
+        }
+        
+        @media (max-width: 480px) {
+            .word-card.long-word {
+                font-size: 0.7rem;
+            }
+            
+            .word-card.very-long-word {
+                font-size: 0.6rem;
+            }
+            
+            .word-card.multi-word {
+                font-size: 0.7rem;
+            }
+            
+            .word-card.multi-word span {
+                line-height: 0.95;
+            }
+            
+            .word-card.revealed::after {
+                width: 12px;
+                height: 12px;
+                top: 1px;
+                right: 1px;
+                font-size: 0.4rem;
+            }
+        }
+        
+        /* لوحة المعلومات */
+        .info-panel {
+            background-color: #1e293b;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid #2d3748;
+        }
+        
+        .info-title {
+            color: #2ed573;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .game-status {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .status-card {
+            background-color: #2d3748;
+            border-radius: 8px;
+            padding: 12px;
+            flex: 1;
+            min-width: 140px;
+        }
+        
+        .status-title {
+            color: #a0aec0;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        
+        .status-value.red {
+            color: #ff6b6b;
+        }
+        
+        .status-value.blue {
+            color: #4dabf7;
+        }
+        
+        .status-value.green {
+            color: #2ed573;
+        }
+        
+        .status-value.turn {
+            color: #2ed573;
+        }
+        
+        .alert {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 0.5s ease;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .alert-success {
+            background-color: rgba(46, 213, 115, 0.15);
+            border: 1px solid rgba(46, 213, 115, 0.3);
+            color: #2ed573;
+        }
+        
+        .alert-danger {
+            background-color: rgba(255, 107, 107, 0.15);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            color: #ff6b6b;
+        }
+        
+        .alert-warning {
+            background-color: rgba(214, 158, 46, 0.15);
+            border: 1px solid rgba(214, 158, 46, 0.3);
+            color: #d69e2e;
+        }
+        
+        .alert-info {
+            background-color: rgba(77, 171, 247, 0.15);
+            border: 1px solid rgba(77, 171, 247, 0.3);
+            color: #4dabf7;
+        }
+        
+        .alert i {
+            font-size: 1rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #a0aec0;
+            font-size: 0.8rem;
+            border-top: 1px solid #2a3b5c;
+            margin-top: 15px;
+        }
+        
+        .copyright {
+            margin-top: 8px;
+        }
+        
+        .win-animation {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 1.4rem;
+            }
+            
+            .btn {
+                min-width: 100%;
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+            
+            .radio-option {
+                min-width: calc(50% - 10px);
+                font-size: 0.85rem;
+            }
+            
+            .board-grid {
+                gap: 5px;
+            }
+            
+            .status-card {
+                min-width: calc(50% - 6px);
+                padding: 10px;
+            }
+            
+            .status-value {
+                font-size: 1rem;
+            }
+        }
+        
+        .team-copy-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .team-copy-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-width: 200px;
+        }
+        
+        .team-red-btn {
+            background-color: #c53030;
+            color: white;
+        }
+        
+        .team-red-btn:hover {
+            background-color: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(197, 48, 48, 0.3);
+        }
+        
+        .team-blue-btn {
+            background-color: #2b6cb0;
+            color: white;
+        }
+        
+        .team-blue-btn:hover {
+            background-color: #2c5282;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(43, 108, 176, 0.3);
+        }
+        
+        .team-green-btn {
+            background-color: #38a169;
+            color: white;
+        }
+        
+        .team-green-btn:hover {
+            background-color: #2f855a;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(56, 161, 105, 0.3);
+        }
+        
+        .finished-team {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">⚔️</div>
+                <div class="logo-text">ألعاب - REDSWORD</div>
+            </div>
+            <div class="subtitle">لوحة تحكم المضيف - لعبة كود نيمز (نسخة ثلاثية)</div>
+        </header>
+        
+        <div class="alert alert-success" id="copy-alert" style="display: none;">
+            <i class="fas fa-check-circle"></i>
+            <span>تم نسخ النص بنجاح!</span>
+        </div>
+        
+        <div class="control-panel">
+            <h2 class="control-title"><i class="fas fa-gamepad"></i> لوحة تحكم المضيف</h2>
+            
+            <div class="button-container">
+                <button class="btn btn-primary" id="new-game-btn">
+                    <i class="fas fa-plus-circle"></i> بدء لعبة جديدة
+                </button>
+                <button class="btn btn-secondary" id="copy-players-btn">
+                    <i class="fas fa-copy"></i> نسخ خريطة اللاعبين
+                </button>
+                <button class="btn btn-secondary" id="copy-spymaster-btn">
+                    <i class="fas fa-user-secret"></i> نسخ خريطة الجواسيس
+                </button>
+                <button class="btn btn-success" id="reset-game-btn">
+                    <i class="fas fa-redo"></i> إعادة تعيين
+                </button>
+            </div>
+            
+            <div class="team-selector">
+                <div class="selector-title">الفريق صاحب الدور الحالي:</div>
+                <div class="radio-group">
+                    <div class="radio-option team-red selected" id="team-red-option">
+                        <div class="radio-dot"></div>
+                        <div class="radio-label">الفريق الأحمر</div>
+                    </div>
+                    <div class="radio-option team-blue" id="team-blue-option">
+                        <div class="radio-dot"></div>
+                        <div class="radio-label">الفريق الأزرق</div>
+                    </div>
+                    <div class="radio-option team-green" id="team-green-option">
+                        <div class="radio-dot"></div>
+                        <div class="radio-label">الفريق الأخضر</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="words-board">
+            <h2 class="board-title"><i class="fas fa-map"></i> خريطة الكلمات (32 كلمة)</h2>
+            <div class="board-grid" id="words-grid">
+                <!-- سيتم ملئ الكلمات هنا بواسطة JavaScript -->
+            </div>
+        </div>
+        
+        <div class="info-panel">
+            <h2 class="info-title"><i class="fas fa-info-circle"></i> حالة اللعبة</h2>
+            
+            <div class="game-status">
+                <div class="status-card">
+                    <div class="status-title">الفريق الأحمر</div>
+                    <div class="status-value red" id="red-count">8</div>
+                </div>
+                <div class="status-card">
+                    <div class="status-title">الفريق الأزرق</div>
+                    <div class="status-value blue" id="blue-count">8</div>
+                </div>
+                <div class="status-card">
+                    <div class="status-title">الفريق الأخضر</div>
+                    <div class="status-value green" id="green-count">8</div>
+                </div>
+                <div class="status-card">
+                    <div class="status-title">الدور الحالي</div>
+                    <div class="status-value turn" id="current-turn">🔴</div>
+                </div>
+                <div class="status-card">
+                    <div class="status-title">الكلمات المتبقية</div>
+                    <div class="status-value" id="remaining-words">32</div>
+                </div>
+            </div>
+            
+            <div class="alert alert-info" id="game-alert">
+                <i class="fas fa-info-circle"></i>
+                <span>انقر على "بدء لعبة جديدة" لبدء الجولة الأولى!</span>
+            </div>
+        </div>
+        
+        <div class="team-copy-buttons">
+            <button class="team-copy-btn team-red-btn" id="copy-red-team-btn">
+                <i class="fas fa-copy"></i> نسخ كلمات جواسيس الأحمر 🟥
+            </button>
+            <button class="team-copy-btn team-blue-btn" id="copy-blue-team-btn">
+                <i class="fas fa-copy"></i> نسخ كلمات جواسيس الأزرق 🟦
+            </button>
+            <button class="team-copy-btn team-green-btn" id="copy-green-team-btn">
+                <i class="fas fa-copy"></i> نسخ كلمات جواسيس الأخضر 🟢
+            </button>
+        </div>
+        
+        <footer>
+            <div>ألعاب - REDSWORD | لعبة كود نيمز ثلاثية - نسخة المضيف</div>
+            <div class="copyright">© 2025 جميع الحقوق محفوظة. تم التصميم للاستخدام الحصري للمضيف.</div>
+        </footer>
+    </div>
+
+    <script>
+// قاعدة بيانات الكلمات مع الفئات (categories)
+const wordsDatabase = [
+    // ========== الطبيعة (nature) ==========
+    { word: "صحراء", category: "nature" },
+    { word: "جبل", category: "nature" },
+    { word: "تل", category: "nature" },
+    { word: "سهل", category: "nature" },
+    { word: "وادي", category: "nature" },
+    { word: "غابة", category: "nature" },
+    { word: "شجرة", category: "nature" },
+    { word: "زهرة", category: "nature" },
+    { word: "ورد", category: "nature" },
+    { word: "نخلة", category: "nature" },
+    { word: "صبار", category: "nature" },
+    { word: "لوتس", category: "nature" },
+    { word: "أرز", category: "nature" },
+    { word: "نبات", category: "nature" },
+    { word: "عشب", category: "nature" },
+    { word: "جذع", category: "nature" },
+    { word: "ورق", category: "nature" },
+    { word: "بذرة", category: "nature" },
+    { word: "ثمرة", category: "nature" },
+    { word: "جذور", category: "nature" },
+    { word: "طين", category: "nature" },
+    { word: "رمل", category: "nature" },
+    { word: "حجر", category: "nature" },
+    { word: "صخرة", category: "nature" },
+    { word: "كهف", category: "nature" },
+    { word: "شاطئ", category: "nature" },
+    { word: "بحر", category: "nature" },
+    { word: "محيط", category: "nature" },
+    { word: "موج", category: "nature" },
+    { word: "شمس", category: "nature" },
+    { word: "قمر", category: "nature" },
+    { word: "نجمة", category: "nature" },
+    { word: "سماء", category: "nature" },
+    { word: "سحابة", category: "nature" },
+    { word: "مطر", category: "nature" },
+    { word: "ثلج", category: "nature" },
+    { word: "برق", category: "nature" },
+    { word: "رعد", category: "nature" },
+    { word: "ضباب", category: "nature" },
+    { word: "زوبعة", category: "nature" },
+    { word: "بركان", category: "nature" },
+    { word: "هزة", category: "nature" },
+    { word: "مد", category: "nature" },
+    { word: "جزر", category: "nature" },
+    { word: "نهر", category: "nature" },
+    { word: "واحة", category: "nature" },
+    
+    // ========== الأماكن (places) ==========
+    { word: "مدينة", category: "places" },
+    { word: "قرية", category: "places" },
+    { word: "منزل", category: "places" },
+    { word: "شارع", category: "places" },
+    { word: "مدرسة", category: "places" },
+    { word: "جامعة", category: "places" },
+    { word: "مكتب", category: "places" },
+    { word: "شركة", category: "places" },
+    { word: "مستشفى", category: "places" },
+    { word: "مطار", category: "places" },
+    { word: "فندق", category: "places" },
+    { word: "معبد", category: "places" },
+    { word: "مسجد", category: "places" },
+    { word: "كنيسة", category: "places" },
+    { word: "سوق", category: "places" },
+    { word: "مرفأ", category: "places" },
+    { word: "مقبرة", category: "places" },
+    { word: "قلعة", category: "places" },
+    { word: "مكتبة", category: "places" },
+    { word: "مستودع", category: "places" },
+    { word: "مزرعة", category: "places" },
+    { word: "مرصد", category: "places" },
+    { word: "سينما", category: "places" },
+    { word: "حديقة", category: "places" },
+    { word: "متنزه", category: "places" },
+    { word: "مركز", category: "places" },
+    { word: "مصنع", category: "places" },
+    { word: "ورشة", category: "places" },
+    { word: "متجر", category: "places" },
+    { word: "بازار", category: "places" },
+    { word: "زقاق", category: "places" },
+    { word: "ساحة", category: "places" },
+    { word: "جسر", category: "places" },
+    { word: "محطة", category: "places" },
+    { word: "جراج", category: "places" },
+    { word: "موقف", category: "places" },
+    { word: "نفق", category: "places" },
+    { word: "طريق", category: "places" },
+    { word: "دائري", category: "places" },
+    { word: "ميدان", category: "places" },
+    { word: "تمثال", category: "places" },
+    { word: "نصب", category: "places" },
+    { word: "مقهى", category: "places" },
+    { word: "مطعم", category: "places" },
+    { word: "مخبز", category: "places" },
+    { word: "عيادة", category: "places" },
+    { word: "صيدلية", category: "places" },
+    
+    // ========== المواصلات (transport) ==========
+    { word: "سيارة", category: "transport" },
+    { word: "طائرة", category: "transport" },
+    { word: "قطار", category: "transport" },
+    { word: "دراجة", category: "transport" },
+    { word: "حافلة", category: "transport" },
+    { word: "شاحنة", category: "transport" },
+    { word: "مترو", category: "transport" },
+    { word: "ترام", category: "transport" },
+    { word: "قارب", category: "transport" },
+    { word: "يخت", category: "transport" },
+    { word: "منارة", category: "transport" },
+    { word: "باخرة", category: "transport" },
+    { word: "عربة", category: "transport" },
+    { word: "ميكروباص", category: "transport" },
+    { word: "باص", category: "transport" },
+    { word: "مرسيدس", category: "transport" },
+    { word: "تويوتا", category: "transport" },
+    { word: "كيا", category: "transport" },
+    { word: "هيونداي", category: "transport" },
+    { word: "فيراري", category: "transport" },
+    { word: "لامبورجيني", category: "transport" },
+    { word: "رولز رويس", category: "transport" },
+    { word: "تسلا", category: "transport" },
+    { word: "شيفروليه", category: "transport" },
+    { word: "فورد", category: "transport" },
+    
+    // ========== الطعام (food) ==========
+    { word: "طعام", category: "food" },
+    { word: "شراب", category: "food" },
+    { word: "فاكهة", category: "food" },
+    { word: "خضار", category: "food" },
+    { word: "لحم", category: "food" },
+    { word: "سمك", category: "food" },
+    { word: "خبز", category: "food" },
+    { word: "جبن", category: "food" },
+    { word: "قهوة", category: "food" },
+    { word: "شاي", category: "food" },
+    { word: "عصير", category: "food" },
+    { word: "حليب", category: "food" },
+    { word: "سكر", category: "food" },
+    { word: "ملح", category: "food" },
+    { word: "فلفل", category: "food" },
+    { word: "زيت", category: "food" },
+    { word: "تفاح", category: "food" },
+    { word: "برتقال", category: "food" },
+    { word: "موز", category: "food" },
+    { word: "عنب", category: "food" },
+    { word: "رمان", category: "food" },
+    { word: "خوخ", category: "food" },
+    { word: "مشمش", category: "food" },
+    { word: "فراولة", category: "food" },
+    { word: "كيوي", category: "food" },
+    { word: "أناناس", category: "food" },
+    { word: "جوز", category: "food" },
+    { word: "لوز", category: "food" },
+    { word: "عدس", category: "food" },
+    { word: "حمص", category: "food" },
+    { word: "فول", category: "food" },
+    { word: "رز", category: "food" },
+    { word: "معكرونة", category: "food" },
+    { word: "بيتزا", category: "food" },
+    { word: "برغر", category: "food" },
+    { word: "سوشي", category: "food" },
+    { word: "شاورما", category: "food" },
+    { word: "فلافل", category: "food" },
+    { word: "كسكسي", category: "food" },
+    { word: "بسبوسة", category: "food" },
+    { word: "كنافة", category: "food" },
+    { word: "مربى", category: "food" },
+    { word: "عسل", category: "food" },
+    { word: "لبنة", category: "food" },
+    { word: "مخلل", category: "food" },
+    { word: "بطاطس", category: "food" },
+    { word: "سلطة", category: "food" },
+    { word: "حساء", category: "food" },
+    { word: "مقبلات", category: "food" },
+    { word: "حلويات", category: "food" },
+    { word: "آيسكريم", category: "food" },
+    { word: "ماء", category: "food" },
+    { word: "ثلاجة", category: "food" },
+    { word: "فرن", category: "food" },
+    { word: "موقد", category: "food" },
+    { word: "مغسلة", category: "food" },
+    { word: "صحن", category: "food" },
+    { word: "شوكة", category: "food" },
+    { word: "سكين", category: "food" },
+    { word: "ملعقة", category: "food" },
+    { word: "كوب", category: "food" },
+    { word: "زجاجة", category: "food" },
+    { word: "علبة", category: "food" },
+    { word: "مندي", category: "food" },
+    { word: "برياني", category: "food" },
+    { word: "مقلوبة", category: "food" },
+    { word: "مسخن", category: "food" },
+    { word: "منسف", category: "food" },
+    { word: "فتة", category: "food" },
+    { word: "متبل", category: "food" },
+    { word: "بابا غنوج", category: "food" },
+    { word: "ورق عنب", category: "food" },
+    { word: "محشي", category: "food" },
+    { word: "كوسا", category: "food" },
+    { word: "بامية", category: "food" },
+    { word: "شوربة", category: "food" },
+    { word: "تنور", category: "food" },
+    { word: "صاج", category: "food" },
+    { word: "زيتون", category: "food" },
+    { word: "زعتر", category: "food" },
+    { word: "معجنات", category: "food" },
+    { word: "مناقيش", category: "food" },
+    { word: "فطائر", category: "food" },
+    { word: "سمبوسة", category: "food" },
+    { word: "قطايف", category: "food" },
+    { word: "بقلاوة", category: "food" },
+    { word: "لقيمات", category: "food" },
+    { word: "معمول", category: "food" },
+    { word: "غريبة", category: "food" },
+    { word: "تمر", category: "food" },
+    { word: "نعناع", category: "food" },
+    { word: "كرك", category: "food" },
+    { word: "سحلب", category: "food" },
+    { word: "قمر الدين", category: "food" },
+    { word: "تمر هندي", category: "food" },
+    { word: "فهاوة", category: "food" },
+    { word: "بيبسي", category: "food" },
+    { word: "كوكاكولا", category: "food" },
+    { word: "سفن أب", category: "food" },
+    { word: "ريد بول", category: "food" },
+    { word: "نسكافيه", category: "food" },
+    { word: "كابتشينو", category: "food" },
+    { word: "مايونيز", category: "food" },
+    { word: "كاتشب", category: "food" },
+    { word: "جبنة", category: "food" },
+    { word: "كرافت", category: "food" },
+    { word: "المراعي", category: "food" },
+    { word: "شيبس", category: "food" },
+    { word: "سنكرز", category: "food" },
+    { word: "مارشملو", category: "food" },
+    { word: "نوتيلا", category: "food" },
+    { word: "كندر", category: "food" },
+    { word: "كبسة", category: "food" },
+    { word: "طعمية", category: "food" },
+    { word: "كفتة", category: "food" },
+    { word: "كباب", category: "food" },
+    { word: "كنتاكي", category: "food" },
+    { word: "البيك", category: "food" },
+    { word: "ستاربكس", category: "food" },
+    { word: "اندومي", category: "food" },
+    
+    // ========== الرياضة (sports) ==========
+    { word: "رياضة", category: "sports" },
+    { word: "كرة", category: "sports" },
+    { word: "ملعب", category: "sports" },
+    { word: "فريق", category: "sports" },
+    { word: "مباراة", category: "sports" },
+    { word: "هدف", category: "sports" },
+    { word: "جائزة", category: "sports" },
+    { word: "تحدي", category: "sports" },
+    { word: "صلاح", category: "sports" },
+    { word: "ميسي", category: "sports" },
+    { word: "رونالدو", category: "sports" },
+    { word: "كريستيانو", category: "sports" },
+    { word: "بيليه", category: "sports" },
+    { word: "مارادونا", category: "sports" },
+    { word: "زيدان", category: "sports" },
+    
+    // ========== العائلة (family) ==========
+    { word: "عائلة", category: "family" },
+    { word: "أب", category: "family" },
+    { word: "أم", category: "family" },
+    { word: "أخ", category: "family" },
+    { word: "أخت", category: "family" },
+    { word: "جد", category: "family" },
+    { word: "جدة", category: "family" },
+    { word: "طفل", category: "family" },
+    { word: "محمد", category: "family" },
+    { word: "أحمد", category: "family" },
+    { word: "خالد", category: "family" },
+    { word: "سارة", category: "family" },
+    { word: "فاطمة", category: "family" },
+    { word: "مريم", category: "family" },
+    { word: "نادين", category: "family" },
+    
+    // ========== المدرسة (school) ==========
+    { word: "طالب", category: "school" },
+    { word: "معلم", category: "school" },
+    { word: "دفتر", category: "school" },
+    { word: "قلم", category: "school" },
+    { word: "ممحاة", category: "school" },
+    { word: "كتاب", category: "school" },
+    { word: "قصة", category: "school" },
+    { word: "رواية", category: "school" },
+    { word: "شعر", category: "school" },
+    { word: "أدب", category: "school" },
+    { word: "علم", category: "school" },
+    { word: "معرفة", category: "school" },
+    { word: "تفكير", category: "school" },
+    { word: "ذاكرة", category: "school" },
+    { word: "فهم", category: "school" },
+    { word: "جهل", category: "school" },
+    { word: "سؤال", category: "school" },
+    { word: "جواب", category: "school" },
+    { word: "قرار", category: "school" },
+    { word: "خطة", category: "school" },
+    { word: "بحث", category: "school" },
+    { word: "مختبر", category: "school" },
+    { word: "عينة", category: "school" },
+    { word: "بيانات", category: "school" },
+    { word: "إحصاء", category: "school" },
+    { word: "نظرية", category: "school" },
+    { word: "فرضية", category: "school" },
+    { word: "نتيجة", category: "school" },
+    { word: "استنتاج", category: "school" },
+    
+    // ========== العمل (work) ==========
+    { word: "عمل", category: "work" },
+    { word: "وظيفة", category: "work" },
+    { word: "رئيس", category: "work" },
+    { word: "موظف", category: "work" },
+    { word: "راتب", category: "work" },
+    { word: "إجازة", category: "work" },
+    { word: "مهارة", category: "work" },
+    { word: "خبرة", category: "work" },
+    { word: "سيرة", category: "work" },
+    { word: "مقابلة", category: "work" },
+    { word: "ترقية", category: "work" },
+    { word: "تقاعد", category: "work" },
+    { word: "معاش", category: "work" },
+    { word: "عقد", category: "work" },
+    { word: "اتفاق", category: "work" },
+    { word: "توظيف", category: "work" },
+    { word: "تدريب", category: "work" },
+    
+    // ========== الصحة (health) ==========
+    { word: "صحة", category: "health" },
+    { word: "مرض", category: "health" },
+    { word: "دواء", category: "health" },
+    { word: "طبيب", category: "health" },
+    { word: "ممرض", category: "health" },
+    { word: "جراحة", category: "health" },
+    { word: "علاج", category: "health" },
+    { word: "قابلة", category: "health" },
+    { word: "جراح", category: "health" },
+    { word: "أخصائي", category: "health" },
+    
+    // ========== الزمن (time) ==========
+    { word: "زمن", category: "time" },
+    { word: "وقت", category: "time" },
+    { word: "تاريخ", category: "time" },
+    { word: "مستقبل", category: "time" },
+    { word: "حاضر", category: "time" },
+    { word: "ماضي", category: "time" },
+    { word: "عام", category: "time" },
+    { word: "شهر", category: "time" },
+    { word: "أسبوع", category: "time" },
+    { word: "يوم", category: "time" },
+    { word: "ساعة", category: "time" },
+    { word: "دقيقة", category: "time" },
+    { word: "ثانية", category: "time" },
+    { word: "صباح", category: "time" },
+    { word: "مساء", category: "time" },
+    { word: "صيف", category: "time" },
+    { word: "شتاء", category: "time" },
+    { word: "ربيع", category: "time" },
+    { word: "خريف", category: "time" },
+    { word: "موسم", category: "time" },
+    
+    // ========== الصفات (adjectives) ==========
+    { word: "حار", category: "adjectives" },
+    { word: "بارد", category: "adjectives" },
+    { word: "دافئ", category: "adjectives" },
+    { word: "طويل", category: "adjectives" },
+    { word: "قصير", category: "adjectives" },
+    { word: "كبير", category: "adjectives" },
+    { word: "صغير", category: "adjectives" },
+    { word: "سمين", category: "adjectives" },
+    { word: "نحيف", category: "adjectives" },
+    { word: "قوي", category: "adjectives" },
+    { word: "ضعيف", category: "adjectives" },
+    { word: "سعيد", category: "adjectives" },
+    { word: "حزين", category: "adjectives" },
+    { word: "فرح", category: "adjectives" },
+    { word: "غضب", category: "adjectives" },
+    { word: "خوف", category: "adjectives" },
+    { word: "أمل", category: "adjectives" },
+    { word: "حب", category: "adjectives" },
+    { word: "كراهية", category: "adjectives" },
+    { word: "صداقة", category: "adjectives" },
+    { word: "عداوة", category: "adjectives" },
+    { word: "ثقة", category: "adjectives" },
+    { word: "شك", category: "adjectives" },
+    { word: "نجاح", category: "adjectives" },
+    { word: "فشل", category: "adjectives" },
+    { word: "حظ", category: "adjectives" },
+    { word: "قدر", category: "adjectives" },
+    { word: "سرعة", category: "adjectives" },
+    { word: "بطء", category: "adjectives" },
+    { word: "سهولة", category: "adjectives" },
+    { word: "صعوبة", category: "adjectives" },
+    { word: "بساطة", category: "adjectives" },
+    { word: "تعقيد", category: "adjectives" },
+    { word: "بداية", category: "adjectives" },
+    { word: "نهاية", category: "adjectives" },
+    { word: "حلم", category: "adjectives" },
+    { word: "واقع", category: "adjectives" },
+    { word: "خيال", category: "adjectives" },
+    { word: "ابتكار", category: "adjectives" },
+    { word: "اكتشاف", category: "adjectives" },
+    { word: "مزاج", category: "adjectives" },
+    { word: "صداع", category: "adjectives" },
+    { word: "زحمة", category: "adjectives" },
+    { word: "سودة", category: "adjectives" },
+    { word: "نكتة", category: "adjectives" },
+    
+    // ========== التكنولوجيا (tech) ==========
+    { word: "حاسوب", category: "tech" },
+    { word: "لابتوب", category: "tech" },
+    { word: "هاتف", category: "tech" },
+    { word: "سماعة", category: "tech" },
+    { word: "طابعة", category: "tech" },
+    { word: "راوتر", category: "tech" },
+    { word: "شبكة", category: "tech" },
+    { word: "موقع", category: "tech" },
+    { word: "تطبيق", category: "tech" },
+    { word: "بريد", category: "tech" },
+    { word: "خادم", category: "tech" },
+    { word: "برمجة", category: "tech" },
+    { word: "خوارزمية", category: "tech" },
+    { word: "ذكاء", category: "tech" },
+    { word: "روبوت", category: "tech" },
+    { word: "كاميرا", category: "tech" },
+    { word: "فيلم", category: "tech" },
+    { word: "مسرح", category: "tech" },
+    { word: "رقص", category: "tech" },
+    { word: "غناء", category: "tech" },
+    { word: "آيفون", category: "tech" },
+    { word: "سامسونج", category: "tech" },
+    { word: "هواوي", category: "tech" },
+    { word: "شاومي", category: "tech" },
+    { word: "ويندوز", category: "tech" },
+    { word: "اندرويد", category: "tech" },
+    { word: "آيباد", category: "tech" },
+    { word: "ويب", category: "tech" },
+    { word: "الروليت", category: "tech" },
+    { word: "تيك توك", category: "tech" },
+    { word: "يوتيوب", category: "tech" },
+    { word: "فيسبوك", category: "tech" },
+    { word: "انستغرام", category: "tech" },
+    { word: "سناب شات", category: "tech" },
+    { word: "واتساب", category: "tech" },
+    { word: "تويتر", category: "tech" },
+    { word: "تلجرام", category: "tech" },
+    { word: "نتفليكس", category: "tech" },
+    { word: "شاهد", category: "tech" },
+    { word: "أمازون", category: "tech" },
+    { word: "جوجل", category: "tech" },
+    { word: "بلايستيشن", category: "tech" },
+    { word: "نينتندو", category: "tech" },
+    
+    // ========== السياسة (politics) ==========
+    { word: "سياسة", category: "politics" },
+    { word: "حكومة", category: "politics" },
+    { word: "انتخابات", category: "politics" },
+    { word: "دستور", category: "politics" },
+    { word: "برلمان", category: "politics" },
+    { word: "وزير", category: "politics" },
+    { word: "دبلوماسية", category: "politics" },
+    { word: "سفارة", category: "politics" },
+    { word: "ترامب", category: "politics" },
+    { word: "بايدن", category: "politics" },
+    { word: "اوباما", category: "politics" },
+    { word: "صدام", category: "politics" },
+    { word: "جيفارا", category: "politics" },
+    { word: "نابليون", category: "politics" },
+    { word: "يوليوس قيصر", category: "politics" },
+    
+    // ========== الاقتصاد (economy) ==========
+    { word: "اقتصاد", category: "economy" },
+    { word: "سهم", category: "economy" },
+    { word: "بنك", category: "economy" },
+    { word: "عملة", category: "economy" },
+    { word: "ميزانية", category: "economy" },
+    { word: "ضرائب", category: "economy" },
+    { word: "تجارة", category: "economy" },
+    { word: "مشروع", category: "economy" },
+    { word: "استثمار", category: "economy" },
+    { word: "فاتورة", category: "economy" },
+    { word: "كاشير", category: "economy" },
+    { word: "مخابرات", category: "economy" },
+    
+    // ========== الإعلام (media) ==========
+    { word: "إعلام", category: "media" },
+    { word: "صحافة", category: "media" },
+    { word: "مقال", category: "media" },
+    { word: "خبر", category: "media" },
+    { word: "مذيع", category: "media" },
+    { word: "قناة", category: "media" },
+    { word: "راديو", category: "media" },
+    { word: "تلفاز", category: "media" },
+    { word: "مدونة", category: "media" },
+    { word: "بودكاست", category: "media" },
+    { word: "إعلان", category: "media" },
+    { word: "شعار", category: "media" },
+    
+    // ========== الفن (art) ==========
+    { word: "فن", category: "art" },
+    { word: "موسيقى", category: "art" },
+    { word: "رسم", category: "art" },
+    { word: "صورة", category: "art" },
+    { word: "لون", category: "art" },
+    { word: "فرشاة", category: "art" },
+    { word: "تصميم", category: "art" },
+    { word: "خط", category: "art" },
+    { word: "طباعة", category: "art" },
+    { word: "موسيقي", category: "art" },
+    { word: "عازف", category: "art" },
+    { word: "مطرب", category: "art" },
+    { word: "مغنية", category: "art" },
+    { word: "فرقة", category: "art" },
+    { word: "بيانو", category: "art" },
+    { word: "غيتار", category: "art" },
+    { word: "كمان", category: "art" },
+    { word: "طبلة", category: "art" },
+    { word: "إيقاع", category: "art" },
+    { word: "لحن", category: "art" },
+    { word: "نغمة", category: "art" },
+    { word: "كورس", category: "art" },
+    
+    // ========== الأدوات (tools) ==========
+    { word: "مطرقة", category: "tools" },
+    { word: "محراث", category: "tools" },
+    { word: "مسطرة", category: "tools" },
+    { word: "محفظة", category: "tools" },
+    { word: "منديل", category: "tools" },
+    { word: "مرجل", category: "tools" },
+    { word: "مصعد", category: "tools" },
+    { word: "مروحة", category: "tools" },
+    { word: "مغناطيس", category: "tools" },
+    { word: "محبرة", category: "tools" },
+    { word: "منشفة", category: "tools" },
+    { word: "فطيرة", category: "tools" },
+    { word: "مقلاة", category: "tools" },
+    { word: "مصباح", category: "tools" },
+    { word: "مفتاح", category: "tools" },
+    { word: "مرآة", category: "tools" },
+    { word: "صندوق", category: "tools" },
+    { word: "رف", category: "tools" },
+    { word: "خزانة", category: "tools" },
+    { word: "سرير", category: "tools" },
+    { word: "كرسي", category: "tools" },
+    { word: "طاولة", category: "tools" },
+    { word: "أريكة", category: "tools" },
+    { word: "وسادة", category: "tools" },
+    { word: "بطانية", category: "tools" },
+    { word: "سلك", category: "tools" },
+    { word: "مفك", category: "tools" },
+    { word: "مسمار", category: "tools" },
+    { word: "برغي", category: "tools" },
+    { word: "قفل", category: "tools" },
+    { word: "مكنسة", category: "tools" },
+    { word: "جردل", category: "tools" },
+    { word: "مخدة", category: "tools" },
+    { word: "لحاف", category: "tools" },
+    { word: "شرشف", category: "tools" },
+    { word: "كرسي حمام", category: "tools" },
+    
+    // ========== المهن (professions) ==========
+    { word: "نجار", category: "professions" },
+    { word: "حداد", category: "professions" },
+    { word: "خياط", category: "professions" },
+    { word: "صيدلي", category: "professions" },
+    { word: "محام", category: "professions" },
+    { word: "قاض", category: "professions" },
+    { word: "مترجم", category: "professions" },
+    { word: "مزارع", category: "professions" },
+    { word: "بحار", category: "professions" },
+    { word: "طيار", category: "professions" },
+    { word: "مصمم", category: "professions" },
+    { word: "مبرمج", category: "professions" },
+    { word: "مصور", category: "professions" },
+    { word: "مغن", category: "professions" },
+    { word: "مهندس", category: "professions" },
+    { word: "سائق", category: "professions" },
+    { word: "نادل", category: "professions" },
+    { word: "بواب", category: "professions" },
+    { word: "سباك", category: "professions" },
+    { word: "كهربائي", category: "professions" },
+    { word: "كاهن", category: "professions" },
+    { word: "راهب", category: "professions" },
+    { word: "إمام", category: "professions" },
+    
+    // ========== الحيوانات (animals) ==========
+    { word: "قطة", category: "animals" },
+    { word: "كلب", category: "animals" },
+    { word: "حصان", category: "animals" },
+    { word: "نمر", category: "animals" },
+    { word: "غزال", category: "animals" },
+    { word: "ببغاء", category: "animals" },
+    { word: "سنجاب", category: "animals" },
+    { word: "قنفذ", category: "animals" },
+    { word: "تمساح", category: "animals" },
+    { word: "دلفين", category: "animals" },
+    { word: "حوت", category: "animals" },
+    { word: "سلحفاة", category: "animals" },
+    { word: "عقرب", category: "animals" },
+    { word: "ثعلب", category: "animals" },
+    { word: "ذئب", category: "animals" },
+    
+    // ========== النباتات (plants) ==========
+    { word: "نخيل", category: "plants" },
+    { word: "سرو", category: "plants" },
+    { word: "لبلاب", category: "plants" },
+    { word: "أقحوان", category: "plants" },
+    { word: "بندق", category: "plants" },
+    
+    // ========== الأديان (religion) ==========
+    { word: "صوم", category: "religion" },
+    { word: "صلاة", category: "religion" },
+    { word: "زكاة", category: "religion" },
+    { word: "حج", category: "religion" },
+    { word: "عمرة", category: "religion" },
+    { word: "رمضان", category: "religion" },
+    { word: "شعبان", category: "religion" },
+    { word: "شوال", category: "religion" },
+    { word: "عيدفطر", category: "religion" },
+    { word: "أضحى", category: "religion" },
+    { word: "سحور", category: "religion" },
+    { word: "إفطار", category: "religion" },
+    { word: "زينة", category: "religion" },
+    { word: "فانوس", category: "religion" },
+    { word: "مدفع", category: "religion" },
+    { word: "مسحراتي", category: "religion" },
+    { word: "أنبياء", category: "religion" },
+    { word: "عيسى", category: "religion" },
+    { word: "موسى", category: "religion" },
+    { word: "نوح", category: "religion" },
+    { word: "ابراهيم", category: "religion" },
+    { word: "صحابة", category: "religion" },
+    { word: "خلفاء", category: "religion" },
+    
+    // ========== التاريخ (history) ==========
+    { word: "القسطنطينية", category: "history" },
+    { word: "الأندلس", category: "history" },
+    { word: "صليبيون", category: "history" },
+    { word: "مغول", category: "history" },
+    { word: "مماليك", category: "history" },
+    { word: "فراعنة", category: "history" },
+    { word: "توت عنخ آمون", category: "history" },
+    { word: "ابو الهول", category: "history" },
+    { word: "هرم", category: "history" },
+    { word: "يونان", category: "history" },
+    { word: "رومان", category: "history" },
+    
+    // ========== الجريمة (crime) ==========
+    { word: "سرقة", category: "crime" },
+    { word: "حرامي", category: "crime" },
+    { word: "نصاب", category: "crime" },
+    { word: "بلطجي", category: "crime" },
+    { word: "مافيا", category: "crime" },
+    { word: "عصابات", category: "crime" },
+    { word: "جاسوس", category: "crime" },
+    { word: "خيانة", category: "crime" },
+    { word: "سجن", category: "crime" },
+    { word: "اعدام", category: "crime" },
+    { word: "شنق", category: "crime" },
+    { word: "رصاص", category: "crime" },
+    { word: "دم", category: "crime" },
+    { word: "جثة", category: "crime" },
+    { word: "ميت", category: "crime" },
+    { word: "قتل", category: "crime" },
+    { word: "جريمة", category: "crime" },
+    { word: "بوليس", category: "crime" },
+    { word: "مباحث", category: "crime" },
+    { word: "أمن دولة", category: "crime" },
+    { word: "انقلاب", category: "crime" },
+    { word: "ارهابي", category: "crime" },
+    { word: "داعش", category: "crime" },
+    { word: "القاعدة", category: "crime" },
+    { word: "طالبان", category: "crime" },
+    { word: "حزب الله", category: "crime" },
+    { word: "حماس", category: "crime" },
+    { word: "جهاد", category: "crime" },
+    { word: "تفجير", category: "crime" },
+    { word: "قنبلة", category: "crime" },
+    { word: "صاروخ", category: "crime" },
+    { word: "دبابة", category: "crime" },
+    { word: "كلاشنكوف", category: "crime" },
+    { word: "مسدس", category: "crime" },
+    { word: "فرد", category: "crime" },
+    { word: "رصاصة", category: "crime" },
+    { word: "طلقة", category: "crime" },
+    { word: "مخدرات", category: "crime" },
+    { word: "ترامادول", category: "crime" },
+    { word: "قات", category: "crime" },
+    { word: "خمور", category: "crime" },
+    { word: "قمار", category: "crime" },
+    { word: "ربا", category: "crime" },
+    { word: "فوائد", category: "crime" },
+    
+    // ========== متنوع (misc) ==========
+    { word: "الفاتيكان", category: "misc" },
+    { word: "رصيف", category: "misc" },
+    { word: "مداهمة", category: "misc" },
+    { word: "سبيستون", category: "misc" },
+    { word: "كونان", category: "misc" },
+    { word: "ون بيس", category: "misc" },
+    { word: "ناروتو", category: "misc" },
+    { word: "دلع", category: "misc" },
+    { word: "غنج", category: "misc" },
+    { word: "لقافة", category: "misc" },
+    { word: "تنمر", category: "misc" },
+    { word: "كزبرة", category: "misc" },
+    { word: "كمون", category: "misc" },
+    { word: "عطارد", category: "misc" },
+    { word: "المشتري", category: "misc" },
+    { word: "زحل", category: "misc" },
+    { word: "نبتون", category: "misc" },
+    { word: "كنترول", category: "misc" },
+    { word: "ماندو", category: "misc" },
+    { word: "عمرو", category: "misc" },
+    { word: "هيفاء", category: "misc" },
+    { word: "أحلام", category: "misc" },
+    { word: "نانسي", category: "misc" },
+    { word: "عبده", category: "misc" },
+    { word: "محمد هنيدي", category: "misc" },
+    { word: "كاظم", category: "misc" },
+    { word: "اينشتاين", category: "misc" },
+    { word: "نيوتن", category: "misc" },
+    { word: "أديسون", category: "misc" },
+    { word: "تيسلا", category: "misc" },
+    { word: "مكياج", category: "misc" },
+    { word: "مصر", category: "misc" },
+    { word: "السعودية", category: "misc" },
+    { word: "الإمارات", category: "misc" },
+    { word: "قطر", category: "misc" },
+    { word: "الكويت", category: "misc" },
+    { word: "اليمن", category: "misc" },
+    { word: "صنعاء", category: "misc" },
+    { word: "سوريا", category: "misc" },
+    { word: "لبنان", category: "misc" },
+    { word: "بيروت", category: "misc" },
+    { word: "الأردن", category: "misc" },
+    { word: "فلسطين", category: "misc" },
+    { word: "القدس", category: "misc" },
+    { word: "العراق", category: "misc" },
+    { word: "ليبيا", category: "misc" },
+    { word: "طرابلس", category: "misc" },
+    { word: "تونس", category: "misc" },
+    { word: "الجزائر", category: "misc" },
+    { word: "المغرب", category: "misc" },
+    { word: "السودان", category: "misc" },
+    { word: "الصين", category: "misc" },
+    { word: "أمريكا", category: "misc" },
+    { word: "واشنطن", category: "misc" },
+    { word: "نيويورك", category: "misc" },
+    { word: "فرنسا", category: "misc" },
+    { word: "باريس", category: "misc" },
+    { word: "بريطانيا", category: "misc" },
+    { word: "لندن", category: "misc" },
+    { word: "روسيا", category: "misc" },
+    { word: "موسكو", category: "misc" },
+    { word: "ألمانيا", category: "misc" },
+    { word: "برلين", category: "misc" },
+    { word: "إيطاليا", category: "misc" },
+    { word: "روما", category: "misc" },
+    { word: "أسبانيا", category: "misc" },
+    { word: "برشلونة", category: "misc" },
+    { word: "مدريد", category: "misc" },
+    { word: "تركيا", category: "misc" },
+    { word: "اسطنبول", category: "misc" },
+    { word: "إيران", category: "misc" },
+    { word: "طهران", category: "misc" },
+    { word: "اليابان", category: "misc" },
+    { word: "طوكيو", category: "misc" },
+    { word: "كرواتيا", category: "misc" },
+    { word: "طاجيكستان", category: "misc" },
+    { word: "أذربيجان", category: "misc" },
+    { word: "ميكانيكا", category: "misc" },
+    { word: "بنشر", category: "misc" },
+    { word: "اكشن", category: "misc" },
+    { word: "جيران", category: "misc" },
+    { word: "عمارة", category: "misc" },
+    { word: "سطوح", category: "misc" },
+    { word: "بدروم", category: "misc" },
+    { word: "كراج", category: "misc" },
+    { word: "شيطان", category: "misc" },
+    { word: "ابليس", category: "misc" },
+    { word: "عفريت", category: "misc" },
+    { word: "جن", category: "misc" },
+    { word: "ماسونية", category: "misc" },
+    { word: "دجال", category: "misc" },
+    { word: "مسيح", category: "misc" },
+    { word: "مهدي", category: "misc" },
+    { word: "كوكايين", category: "misc" },
+    { word: "هيروين", category: "misc" },
+    { word: "الكونجرس", category: "misc" },
+    { word: "ميته", category: "misc" },
+    { word: "ديسكو", category: "misc" },
+    { word: "اوتوكاد", category: "misc" },
+    { word: "نونو", category: "misc" },
+    { word: "مأذنة", category: "misc" },
+    { word: "قُبة", category: "misc" },
+    { word: "منارة", category: "misc" }
+];
+
+        // متغيرات اللعبة
+        let gameWords = [];
+        let wordColors = []; // 0: أحمر, 1: أزرق, 2: أخضر, 3: أصفر, 4: أسود
+        let revealedCards = [];
+        let currentTeam = 'red';
+        let gameActive = true;
+        let redWordsRemaining = 8;
+        let blueWordsRemaining = 8;
+        let greenWordsRemaining = 8;
+        let finishedTeams = []; // الفرق التي أنهت كلماتها
+
+        // عناصر DOM
+        const wordsGrid = document.getElementById('words-grid');
+        const newGameBtn = document.getElementById('new-game-btn');
+        const copyPlayersBtn = document.getElementById('copy-players-btn');
+        const copySpymasterBtn = document.getElementById('copy-spymaster-btn');
+        const resetGameBtn = document.getElementById('reset-game-btn');
+        const teamRedOption = document.getElementById('team-red-option');
+        const teamBlueOption = document.getElementById('team-blue-option');
+        const teamGreenOption = document.getElementById('team-green-option');
+        const redCount = document.getElementById('red-count');
+        const blueCount = document.getElementById('blue-count');
+        const greenCount = document.getElementById('green-count');
+        const currentTurn = document.getElementById('current-turn');
+        const remainingWords = document.getElementById('remaining-words');
+        const gameAlert = document.getElementById('game-alert');
+        const copyAlert = document.getElementById('copy-alert');
+        const copyRedTeamBtn = document.getElementById('copy-red-team-btn');
+        const copyBlueTeamBtn = document.getElementById('copy-blue-team-btn');
+        const copyGreenTeamBtn = document.getElementById('copy-green-team-btn');
+
+        // ==================== دوال تحسين التوازن باستخدام الفئات ====================
+        
+        function generateBalancedGame() {
+            const maxAttempts = 50;
+            
+            for (let attempt = 0; attempt < maxAttempts; attempt++) {
+                const shuffled = [...wordsDatabase].sort(() => 0.5 - Math.random());
+                const candidateWords = shuffled.slice(0, 32);
+                
+                let candidateColors = [
+                    ...Array(8).fill(0),
+                    ...Array(8).fill(1),
+                    ...Array(8).fill(2),
+                    ...Array(7).fill(3),
+                    ...Array(1).fill(4)
+                ];
+                
+                for (let i = candidateColors.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [candidateColors[i], candidateColors[j]] = [candidateColors[j], candidateColors[i]];
+                }
+                
+                if (isCategoryDistributionFair(candidateColors, candidateWords)) {
+                    return { words: candidateWords, colors: candidateColors };
+                }
+            }
+            
+            console.log("لم نجد توزيعاً مثالياً، نستخدم آخر توزيع متاح");
+            const fallbackWords = [...wordsDatabase].sort(() => 0.5 - Math.random()).slice(0, 32);
+            let fallbackColors = [
+                ...Array(8).fill(0),
+                ...Array(8).fill(1),
+                ...Array(8).fill(2),
+                ...Array(7).fill(3),
+                ...Array(1).fill(4)
+            ];
+            for (let i = fallbackColors.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [fallbackColors[i], fallbackColors[j]] = [fallbackColors[j], fallbackColors[i]];
+            }
+            return { words: fallbackWords, colors: fallbackColors };
+        }
+
+        function isCategoryDistributionFair(colors, words) {
+            const redCategories = {};
+            const blueCategories = {};
+            const greenCategories = {};
+            
+            for (let i = 0; i < 32; i++) {
+                const category = words[i].category;
+                const color = colors[i];
+                
+                if (color === 0) {
+                    redCategories[category] = (redCategories[category] || 0) + 1;
+                } else if (color === 1) {
+                    blueCategories[category] = (blueCategories[category] || 0) + 1;
+                } else if (color === 2) {
+                    greenCategories[category] = (greenCategories[category] || 0) + 1;
+                }
+            }
+            
+            for (const category in redCategories) {
+                if (redCategories[category] > 2) return false;
+            }
+            for (const category in blueCategories) {
+                if (blueCategories[category] > 2) return false;
+            }
+            for (const category in greenCategories) {
+                if (greenCategories[category] > 2) return false;
+            }
+            
+            const redUniqueCategories = Object.keys(redCategories).length;
+            const blueUniqueCategories = Object.keys(blueCategories).length;
+            const greenUniqueCategories = Object.keys(greenCategories).length;
+            
+            if (Math.abs(redUniqueCategories - blueUniqueCategories) > 2) return false;
+            if (Math.abs(redUniqueCategories - greenUniqueCategories) > 2) return false;
+            if (Math.abs(blueUniqueCategories - greenUniqueCategories) > 2) return false;
+            
+            const allCategories = new Set([...Object.keys(redCategories), ...Object.keys(blueCategories), ...Object.keys(greenCategories)]);
+            for (const category of allCategories) {
+                const redCount = redCategories[category] || 0;
+                const blueCount = blueCategories[category] || 0;
+                const greenCount = greenCategories[category] || 0;
+                
+                if (redCount > 0 && blueCount > 0 && Math.abs(redCount - blueCount) > 1) return false;
+                if (redCount > 0 && greenCount > 0 && Math.abs(redCount - greenCount) > 1) return false;
+                if (blueCount > 0 && greenCount > 0 && Math.abs(blueCount - greenCount) > 1) return false;
+            }
+            
+            return true;
+        }
+
+        function initGame() {
+            const balanced = generateBalancedGame();
+            gameWords = balanced.words;
+            wordColors = balanced.colors;
+            
+            revealedCards = Array(32).fill(false);
+            currentTeam = 'red';
+            gameActive = true;
+            finishedTeams = [];
+            
+            updateGameBoard();
+            updateGameStatus();
+            
+            gameAlert.className = "alert alert-success";
+            gameAlert.innerHTML = '<i class="fas fa-play-circle"></i><span>بدأت لعبة جديدة! الدور الآن للفريق الأحمر.</span>';
+            
+            teamRedOption.classList.add('selected');
+            teamBlueOption.classList.remove('selected');
+            teamGreenOption.classList.remove('selected');
+        }
+
+        function formatWordDisplay(word) {
+            if (/\s/.test(word)) {
+                const words = word.split(/\s+/);
+                let displayHTML = '';
+                words.forEach((w, index) => {
+                    if (index > 0) displayHTML += '<br>';
+                    displayHTML += `<span>${w}</span>`;
+                });
+                return {
+                    displayText: displayHTML,
+                    cssClass: 'multi-word'
+                };
+            }
+            
+            if (word.length > 12) {
+                return {
+                    displayText: word,
+                    cssClass: 'very-long-word'
+                };
+            } else if (word.length > 8) {
+                return {
+                    displayText: word,
+                    cssClass: 'long-word'
+                };
+            } else {
+                return {
+                    displayText: word,
+                    cssClass: ''
+                };
+            }
+        }
+
+        function updateGameBoard() {
+            wordsGrid.innerHTML = '';
+            
+            gameWords.forEach((item, index) => {
+                const word = item.word;
+                const card = document.createElement('div');
+                card.className = 'word-card';
+                
+                const {displayText, cssClass} = formatWordDisplay(word);
+                card.innerHTML = displayText;
+                card.title = word;
+                
+                if (cssClass) {
+                    card.classList.add(cssClass);
+                }
+                
+                if (revealedCards[index]) {
+                    card.classList.add('revealed');
+                }
+                
+                switch(wordColors[index]) {
+                    case 0: card.classList.add('red'); break;
+                    case 1: card.classList.add('blue'); break;
+                    case 2: card.classList.add('green'); break;
+                    case 3: card.classList.add('yellow'); break;
+                    case 4: card.classList.add('black'); break;
+                }
+                
+                card.dataset.index = index;
+                card.addEventListener('click', () => handleCardClick(index));
+                
+                wordsGrid.appendChild(card);
+            });
+        }
+
+        function updateGameStatus() {
+            redWordsRemaining = 0;
+            blueWordsRemaining = 0;
+            greenWordsRemaining = 0;
+            let totalRemaining = 0;
+            
+            for (let i = 0; i < 32; i++) {
+                if (!revealedCards[i]) {
+                    totalRemaining++;
+                    if (wordColors[i] === 0) redWordsRemaining++;
+                    if (wordColors[i] === 1) blueWordsRemaining++;
+                    if (wordColors[i] === 2) greenWordsRemaining++;
+                }
+            }
+            
+            redCount.textContent = redWordsRemaining;
+            blueCount.textContent = blueWordsRemaining;
+            greenCount.textContent = greenWordsRemaining;
+            remainingWords.textContent = totalRemaining;
+            
+            currentTurn.textContent = currentTeam === 'red' ? '🔴' : (currentTeam === 'blue' ? '🔵' : '🟢');
+            currentTurn.className = currentTeam === 'red' ? 'status-value red' : (currentTeam === 'blue' ? 'status-value blue' : 'status-value green');
+            
+            // إزالة الفرق المنتهية من اختيار الدور
+            if (finishedTeams.includes(currentTeam)) {
+                switchTurn();
+            }
+            
+            checkWinCondition();
+        }
+
+        function handleCardClick(index) {
+            if (!gameActive || revealedCards[index]) return;
+            
+            revealedCards[index] = true;
+            const color = wordColors[index];
+            
+            updateGameBoard();
+            
+            if (color === 4) {
+                gameActive = false;
+                let winners = [];
+                if (!finishedTeams.includes('red')) winners.push('الأحمر');
+                if (!finishedTeams.includes('blue')) winners.push('الأزرق');
+                if (!finishedTeams.includes('green')) winners.push('الأخضر');
+                const winnerText = winners.join(' و ');
+                gameAlert.className = "alert alert-danger";
+                gameAlert.innerHTML = `<i class="fas fa-skull-crossbones"></i><span>الكلمة القاتلة! الفائزون: ${winnerText}!</span>`;
+            } 
+            else if ((color === 0 && currentTeam !== 'red') || (color === 1 && currentTeam !== 'blue') || (color === 2 && currentTeam !== 'green')) {
+                if (!finishedTeams.includes(currentTeam)) {
+                    switchTurn();
+                }
+                gameAlert.className = "alert alert-warning";
+                gameAlert.innerHTML = `<i class="fas fa-exchange-alt"></i><span>اختيار خاطئ! الدور الآن للفريق ${getTeamName(currentTeam)}.</span>`;
+                updateTeamSelection();
+            } 
+            else if ((color === 0 && currentTeam === 'red') || (color === 1 && currentTeam === 'blue') || (color === 2 && currentTeam === 'green')) {
+                gameAlert.className = "alert alert-success";
+                gameAlert.innerHTML = `<i class="fas fa-check-circle"></i><span>اختيار صحيح! استمر الفريق ${getTeamName(currentTeam)}.</span>`;
+            }
+            else if (color === 3) {
+                if (!finishedTeams.includes(currentTeam)) {
+                    switchTurn();
+                }
+                gameAlert.className = "alert alert-warning";
+                gameAlert.innerHTML = `<i class="fas fa-exchange-alt"></i><span>كلمة محايدة! الدور الآن للفريق ${getTeamName(currentTeam)}.</span>`;
+                updateTeamSelection();
+            }
+            
+            updateGameStatus();
+        }
+
+        function getTeamName(team) {
+            switch(team) {
+                case 'red': return 'الأحمر';
+                case 'blue': return 'الأزرق';
+                case 'green': return 'الأخضر';
+                default: return '';
+            }
+        }
+
+        function switchTurn() {
+            const teams = ['red', 'blue', 'green'].filter(t => !finishedTeams.includes(t));
+            if (teams.length === 0) {
+                gameActive = false;
+                return;
+            }
+            const currentIndex = teams.indexOf(currentTeam);
+            currentTeam = teams[(currentIndex + 1) % teams.length];
+        }
+
+        function checkWinCondition() {
+            if (!gameActive) return;
+            
+            if (redWordsRemaining === 0 && !finishedTeams.includes('red')) {
+                finishedTeams.push('red');
+                gameAlert.className = "alert alert-success";
+                gameAlert.innerHTML = '<i class="fas fa-trophy"></i><span>الفريق الأحمر يكمل جميع كلماته ويحصل على المركز الأول! تستمر اللعبة للمركز الثاني.</span>';
+            } 
+            else if (blueWordsRemaining === 0 && !finishedTeams.includes('blue')) {
+                finishedTeams.push('blue');
+                gameAlert.className = "alert alert-success";
+                gameAlert.innerHTML = '<i class="fas fa-trophy"></i><span>الفريق الأزرق يكمل جميع كلماته ويحصل على المركز الأول! تستمر اللعبة للمركز الثاني.</span>';
+            }
+            else if (greenWordsRemaining === 0 && !finishedTeams.includes('green')) {
+                finishedTeams.push('green');
+                gameAlert.className = "alert alert-success";
+                gameAlert.innerHTML = '<i class="fas fa-trophy"></i><span>الفريق الأخضر يكمل جميع كلماته ويحصل على المركز الأول! تستمر اللعبة للمركز الثاني.</span>';
+            }
+            
+            if (finishedTeams.length === 2) {
+                const remainingTeam = ['red', 'blue', 'green'].find(t => !finishedTeams.includes(t));
+                gameAlert.className = "alert alert-success";
+                gameAlert.innerHTML = `<i class="fas fa-trophy"></i><span>الفريق ${getTeamName(remainingTeam)} يحصل على المركز الثاني! تنتهي اللعبة.</span>`;
+                gameActive = false;
+            }
+        }
+
+        function updateTeamSelection() {
+            teamRedOption.classList.remove('selected');
+            teamBlueOption.classList.remove('selected');
+            teamGreenOption.classList.remove('selected');
+            
+            if (currentTeam === 'red') teamRedOption.classList.add('selected');
+            else if (currentTeam === 'blue') teamBlueOption.classList.add('selected');
+            else if (currentTeam === 'green') teamGreenOption.classList.add('selected');
+        }
+
+        function copyPlayersMap() {
+            let text = `ألعاب -𖤍|𝐑𝐄𝐃𝐒𝐖𝐎𝐑𝐃\nلعبة كود نيمز\n―――――――\nخريطة الكلمات للاعبيين(العملاء)\n`;
+            
+            // إنشاء أزواج عشوائية
+            let allWords = gameWords.map((item, index) => ({
+                word: item.word,
+                color: wordColors[index],
+                revealed: revealedCards[index]
+            }));
+            
+            // خلط الكلمات
+            allWords = allWords.sort(() => 0.5 - Math.random());
+            
+            // تجميع في أزواج
+            for (let i = 0; i < allWords.length; i += 2) {
+                if (i + 1 < allWords.length) {
+                    text += `(${allWords[i].word} | ${allWords[i+1].word})\n`;
+                } else {
+                    text += `(${allWords[i].word})\n`;
+                }
+            }
+            
+            text += `――――――――`;
+            
+            copyToClipboard(text);
+            showCopyAlert();
+        }
+
+        function copySpymasterMap() {
+            const redWords = [];
+            const blueWords = [];
+            const greenWords = [];
+            const yellowWords = [];
+            const blackWords = [];
+            
+            gameWords.forEach((item, index) => {
+                const color = wordColors[index];
+                const emoji = getColorEmoji(color);
+                const wordInfo = {word: item.word, emoji};
+                
+                switch(color) {
+                    case 0: redWords.push(wordInfo); break;
+                    case 1: blueWords.push(wordInfo); break;
+                    case 2: greenWords.push(wordInfo); break;
+                    case 3: yellowWords.push(wordInfo); break;
+                    case 4: blackWords.push(wordInfo); break;
+                }
+            });
+            
+            let text = `ألعاب -𖤍|𝐑𝐄𝐃𝐒𝐖𝐎𝐑𝐃\nلعبة كود نيمز\n―――――――\nخريطة الكلمات للجواسيس(الشارح)\n`;
+            
+            // أزواج الأحمر والأزرق
+            const maxPairs = Math.max(redWords.length, blueWords.length);
+            for (let i = 0; i < maxPairs; i++) {
+                const redWord = redWords[i] ? `${redWords[i].word}${redWords[i].emoji}` : "";
+                const blueWord = blueWords[i] ? `${blueWords[i].word}${blueWords[i].emoji}` : "";
+                
+                if (redWord && blueWord) {
+                    text += `(${redWord}| ${blueWord})\n`;
+                } else if (redWord) {
+                    text += `(${redWord})\n`;
+                } else if (blueWord) {
+                    text += `(${blueWord})\n`;
+                }
+            }
+            
+            // أزواج الأخضر والأصفر
+            const maxPairs2 = Math.max(greenWords.length, yellowWords.length);
+            for (let i = 0; i < maxPairs2; i++) {
+                const greenWord = greenWords[i] ? `${greenWords[i].word}${greenWords[i].emoji}` : "";
+                const yellowWord = yellowWords[i] ? `${yellowWords[i].word}${yellowWords[i].emoji}` : "";
+                
+                if (greenWord && yellowWord) {
+                    text += `(${greenWord}| ${yellowWord})\n`;
+                } else if (greenWord) {
+                    text += `(${greenWord})\n`;
+                } else if (yellowWord) {
+                    text += `(${yellowWord})\n`;
+                }
+            }
+            
+            blackWords.forEach(blackWord => {
+                text += `(${blackWord.word}${blackWord.emoji})\n`;
+            });
+            
+            text += `――`;
+            
+            copyToClipboard(text);
+            showCopyAlert();
+        }
+
+        function copyRedTeamWords() {
+            let text = `ألعاب -𖤍|𝐑𝐄𝐃𝐒𝐖𝐎𝐑𝐃\nلعبة كود نيمز\n―――――――\nكلمات جواسيس الفريق الأحمر المتبقية 🟥🟥🟥🟥🟥🟥🟥🟥\n`;
+            
+            let redWordCount = 0;
+            gameWords.forEach((item, index) => {
+                if (wordColors[index] === 0 && !revealedCards[index]) {
+                    redWordCount++;
+                    const emoji = getColorEmoji(wordColors[index]);
+                    text += `${redWordCount}) ${item.word} ${emoji}\n`;
+                }
+            });
+            
+            text += `------------------\nإجمالي المتبقي: ${redWordCount} كلمة\n.،`;
+            
+            copyToClipboard(text);
+            showCopyAlert();
+        }
+
+        function copyBlueTeamWords() {
+            let text = `ألعاب -𖤍|𝐑𝐄𝐃𝐒𝐖𝐎𝐑𝐃\nلعبة كود نيمز\n―――――――\nكلمات جواسيس الفريق الأزرق المتبقية 🟦🟦🟦🟦🟦🟦🟦🟦\n`;
+            
+            let blueWordCount = 0;
+            gameWords.forEach((item, index) => {
+                if (wordColors[index] === 1 && !revealedCards[index]) {
+                    blueWordCount++;
+                    const emoji = getColorEmoji(wordColors[index]);
+                    text += `${blueWordCount}) ${item.word} ${emoji}\n`;
+                }
+            });
+            
+            text += `------------------\nإجمالي المتبقي: ${blueWordCount} كلمة\n.،`;
+            
+            copyToClipboard(text);
+            showCopyAlert();
+        }
+
+        function copyGreenTeamWords() {
+            let text = `ألعاب -𖤍|𝐑𝐄𝐃𝐒𝐖𝐎𝐑𝐃\nلعبة كود نيمز\n―――――――\nكلمات جواسيس الفريق الأخضر المتبقية 🟢🟢🟢🟢🟢🟢🟢🟢\n`;
+            
+            let greenWordCount = 0;
+            gameWords.forEach((item, index) => {
+                if (wordColors[index] === 2 && !revealedCards[index]) {
+                    greenWordCount++;
+                    const emoji = getColorEmoji(wordColors[index]);
+                    text += `${greenWordCount}) ${item.word} ${emoji}\n`;
+                }
+            });
+            
+            text += `------------------\nإجمالي المتبقي: ${greenWordCount} كلمة\n.،`;
+            
+            copyToClipboard(text);
+            showCopyAlert();
+        }
+
+        function getColorEmoji(colorIndex) {
+            switch(colorIndex) {
+                case 0: return "🔴";
+                case 1: return "🔵";
+                case 2: return "🟢";
+                case 3: return "🟡";
+                case 4: return "⚫";
+                default: return "";
+            }
+        }
+
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+
+        function showCopyAlert() {
+            copyAlert.style.display = 'flex';
+            setTimeout(() => {
+                copyAlert.style.display = 'none';
+            }, 3000);
+        }
+
+        function resetGame() {
+            revealedCards = Array(32).fill(false);
+            currentTeam = 'red';
+            gameActive = true;
+            finishedTeams = [];
+            updateGameBoard();
+            updateGameStatus();
+            updateTeamSelection();
+            
+            gameAlert.className = "alert alert-success";
+            gameAlert.innerHTML = '<i class="fas fa-redo"></i><span>تم إعادة تعيين اللعبة! الدور الآن للفريق الأحمر.</span>';
+        }
+
+        newGameBtn.addEventListener('click', initGame);
+        copyPlayersBtn.addEventListener('click', copyPlayersMap);
+        copySpymasterBtn.addEventListener('click', copySpymasterMap);
+        copyRedTeamBtn.addEventListener('click', copyRedTeamWords);
+        copyBlueTeamBtn.addEventListener('click', copyBlueTeamWords);
+        copyGreenTeamBtn.addEventListener('click', copyGreenTeamWords);
+        resetGameBtn.addEventListener('click', resetGame);
+
+        teamRedOption.addEventListener('click', () => {
+            if (!gameActive || finishedTeams.includes('red')) return;
+            currentTeam = 'red';
+            updateTeamSelection();
+            updateGameStatus();
+            gameAlert.className = "alert alert-info";
+            gameAlert.innerHTML = '<i class="fas fa-info-circle"></i><span>تم تغيير الدور إلى الفريق الأحمر.</span>';
+        });
+
+        teamBlueOption.addEventListener('click', () => {
+            if (!gameActive || finishedTeams.includes('blue')) return;
+            currentTeam = 'blue';
+            updateTeamSelection();
+            updateGameStatus();
+            gameAlert.className = "alert alert-info";
+            gameAlert.innerHTML = '<i class="fas fa-info-circle"></i><span>تم تغيير الدور إلى الفريق الأزرق.</span>';
+        });
+
+        teamGreenOption.addEventListener('click', () => {
+            if (!gameActive || finishedTeams.includes('green')) return;
+            currentTeam = 'green';
+            updateTeamSelection();
+            updateGameStatus();
+            gameAlert.className = "alert alert-info";
+            gameAlert.innerHTML = '<i class="fas fa-info-circle"></i><span>تم تغيير الدور إلى الفريق الأخضر.</span>';
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            gameAlert.className = "alert alert-info";
+            gameAlert.innerHTML = '<i class="fas fa-info-circle"></i><span>مرحباً بالمضيف! انقر على "بدء لعبة جديدة" لبدء الجولة الأولى.</span>';
+            initGame();
+        });
+    </script>
+</body>
+</html>
